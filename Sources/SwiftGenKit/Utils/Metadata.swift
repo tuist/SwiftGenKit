@@ -115,6 +115,7 @@ enum Metadata {
   /// - Parameter number: The value to describe
   /// - Returns: `ValueType` case (may be `any` if no match is found)
   private static func valueType(for number: NSNumber) -> String {
+    #if canImport(Darwin)
     if CFGetTypeID(number) == CFBooleanGetTypeID() {
       return ValueType.bool
     } else {
@@ -128,6 +129,20 @@ enum Metadata {
         return ValueType.any
       }
     }
+    #else
+    // swift-corelibs-foundation does not expose CoreFoundation; its NSNumber reports the same
+    // storage through objCType ("c" for booleans, as on Darwin).
+    switch String(cString: number.objCType) {
+    case "c", "B":
+      return ValueType.bool
+    case "s", "S", "i", "I", "l", "L", "q", "Q", "C":
+      return ValueType.int
+    case "f", "d":
+      return ValueType.double
+    default:
+      return ValueType.any
+    }
+    #endif
   }
 
   /// Returns the element value type, if all elements have the same type.

@@ -4,6 +4,8 @@
 // MIT Licence
 //
 
+// macOS-only: depends on CoreText, NSPredicate or Kanna (libxml2). See README.
+#if os(macOS)
 import AppKit.NSFont
 import Foundation
 import PathKit
@@ -54,3 +56,4 @@ private extension Fonts.Parser {
     entries[familyName, default: []].insert(font)
   }
 }
+#endif

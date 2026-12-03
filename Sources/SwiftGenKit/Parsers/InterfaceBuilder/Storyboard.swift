@@ -4,6 +4,8 @@
 // MIT Licence
 //
 
+// macOS-only: depends on CoreText, NSPredicate or Kanna (libxml2). See README.
+#if os(macOS)
 import Foundation
 import Kanna
 
@@ -82,3 +84,4 @@ extension InterfaceBuilder.Storyboard {
     )
   }
 }
+#endif

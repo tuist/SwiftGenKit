@@ -4,6 +4,8 @@
 // MIT Licence
 //
 
+// macOS-only: depends on CoreText, NSPredicate or Kanna (libxml2). See README.
+#if os(macOS)
 @testable import SwiftGenKit
 import TestUtils
 import XCTest
@@ -42,3 +44,4 @@ final class CoreDataTests: XCTestCase {
     }
   }
 }
+#endif

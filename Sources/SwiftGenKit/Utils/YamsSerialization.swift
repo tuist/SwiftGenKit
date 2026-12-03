@@ -54,6 +54,7 @@ extension NSData: ScalarRepresentable {
 
 extension NSNumber: ScalarRepresentable {
   public func represented() -> Node.Scalar {
+    #if canImport(Darwin)
     if CFGetTypeID(self) == CFBooleanGetTypeID() {
       return boolValue.represented()
     } else {
@@ -78,5 +79,27 @@ extension NSNumber: ScalarRepresentable {
         return Double.nan.represented()
       }
     }
+    #else
+    switch String(cString: objCType) {
+    case "c", "B":
+      return boolValue.represented()
+    case "s":
+      return int16Value.represented()
+    case "i":
+      return int32Value.represented()
+    case "q":
+      return int64Value.represented()
+    case "C":
+      return uint8Value.represented()
+    case "l":
+      return intValue.represented()
+    case "f":
+      return floatValue.represented()
+    case "d":
+      return doubleValue.represented()
+    default:
+      return Double.nan.represented()
+    }
+    #endif
   }
 }

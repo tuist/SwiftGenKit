@@ -18,7 +18,9 @@ let package = Package(
   ],
   targets: [
     .target(name: "SwiftGenKit", dependencies: [
-      "Kanna",
+      // Interface Builder and Core Data parsing (the only Kanna users) is macOS-only: their
+      // accessors need UIKit, AppKit or CoreData, and libxml2 complicates static Linux builds.
+      .product(name: "Kanna", package: "Kanna", condition: .when(platforms: [.macOS])),
       "PathKit",
       "Stencil",
       "Yams",

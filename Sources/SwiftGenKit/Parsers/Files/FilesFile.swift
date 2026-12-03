@@ -28,15 +28,7 @@ extension Files {
         self.path = []
       }
 
-      if let ext = self.ext,
-        let uti = UTTypeCreatePreferredIdentifierForTag(
-          kUTTagClassFilenameExtension, ext as NSString, nil
-        )?.takeRetainedValue(),
-        let mimetype = UTTypeCopyPreferredTagWithClass(uti, kUTTagClassMIMEType)?.takeRetainedValue() {
-        self.mimeType = mimetype as String
-      } else {
-        self.mimeType = "application/octet-stream"
-      }
+      self.mimeType = Files.mimeType(forExtension: self.ext)
     }
   }
 }

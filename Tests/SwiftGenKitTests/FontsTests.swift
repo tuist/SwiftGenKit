@@ -4,6 +4,8 @@
 // MIT Licence
 //
 
+// macOS-only: depends on CoreText, NSPredicate or Kanna (libxml2). See README.
+#if os(macOS)
 import AppKit.NSFont
 import PathKit
 @testable import SwiftGenKit
@@ -68,3 +70,4 @@ final class FontsTests: XCTestCase {
     XCTAssertEqual(absoluteFile.relative(to: absoluteParent), "d/e")
   }
 }
+#endif
