@@ -5,7 +5,6 @@
 //
 
 import PathKit
-import SwiftGenCLI
 import SwiftGenKit
 import XCTest
 
@@ -13,7 +12,6 @@ import XCTest
 
 public class Fixtures {
   public enum Directory: String {
-    case colors = "Colors"
     case coreData = "CoreData"
     case files = "Files"
     case fonts = "Fonts"
@@ -63,19 +61,6 @@ public class Fixtures {
     }
 
     return result
-  }
-
-  static func template(for name: String, sub: Directory) -> Path {
-    // Directly load from SwiftGenFramework bundle
-    return Path.bundledTemplates + sub.rawValue.lowercased() + name
-  }
-
-  static func output(template: String, variation: String, sub: Directory) -> String {
-    do {
-      return try path(for: variation, subDirectory: "Generated/\(sub.rawValue)/\(template)").read()
-    } catch let error {
-      fatalError("Unable to load fixture content: \(error)")
-    }
   }
 
   private static func path(for name: String, subDirectory: String? = nil) -> Path {

@@ -126,10 +126,10 @@ final class StringsTests: XCTestCase {
 
   func testErrorWhenUnsupportedFileType() throws {
     let parser = try Strings.Parser()
-    let filter = try Filter(pattern: Strings.Parser.filterRegex(forExtensions: ["clr"]))
+    let filter = try Filter(pattern: Strings.Parser.filterRegex(forExtensions: ["json"]))
 
     XCTAssertThrowsError(
-      try parser.searchAndParse(path: Fixtures.resource(for: "colors.clr", sub: .colors), filter: filter),
+      try parser.searchAndParse(path: Fixtures.resource(for: "array.json", sub: .json), filter: filter),
       "Expected an error to be thrown"
     ) { error in
       guard
@@ -140,7 +140,7 @@ final class StringsTests: XCTestCase {
         return
       }
 
-      XCTAssertEqual(path.lastComponent, "colors.clr")
+      XCTAssertEqual(path.lastComponent, "array.json")
       XCTAssertEqual(supported, ["stringsdict", "strings"])
     }
   }
